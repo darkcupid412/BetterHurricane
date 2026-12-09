@@ -1,7 +1,8 @@
 package org.geysermc.hurricane.modded;
 
-import java.util.Optional;
 import java.util.UUID;
+
+import org.geysermc.hurricane.core.BedrockPlayerResolver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -15,9 +16,8 @@ public final class HurricaneModded {
 
     public static void initialize() {
         try {
-            Optional<BedrockPlayerResolver> detectedResolver =
-                    BedrockPlayerResolver.detect();
-            if (detectedResolver.isEmpty()) {
+            BedrockPlayerResolver detectedResolver = BedrockPlayerResolver.detect();
+            if (detectedResolver instanceof BedrockPlayerResolver.NoopProvider) {
                 playerResolver = null;
                 LOGGER.error(
                         "Hurricane requires a compatible Floodgate or Geyser mod; "
@@ -25,7 +25,7 @@ public final class HurricaneModded {
                 );
                 return;
             }
-            playerResolver = detectedResolver.get();
+            playerResolver = detectedResolver;
             LOGGER.info("Per-player Bedrock collision fixes enabled.");
         } catch (LinkageError | RuntimeException error) {
             playerResolver = null;

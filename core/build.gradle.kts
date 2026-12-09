@@ -5,7 +5,10 @@ plugins {
 }
 
 dependencies {
+    compileOnly(libs.geyser.api)
+    compileOnly(libs.floodgate.api)
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.mockito)
     testRuntimeOnly(libs.junit.platform.launcher)
 }

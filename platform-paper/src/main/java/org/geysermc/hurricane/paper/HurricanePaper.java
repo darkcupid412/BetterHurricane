@@ -1,9 +1,9 @@
 package org.geysermc.hurricane.paper;
 
-import java.util.Optional;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.geysermc.hurricane.core.BedrockPlayerResolver;
 
 public final class HurricanePaper extends JavaPlugin {
     private static final String FAIL_MOVE_EVENT =
@@ -30,9 +30,9 @@ public final class HurricanePaper extends JavaPlugin {
             return;
         }
 
-        Optional<BedrockPlayerResolver> detectedResolver;
+        BedrockPlayerResolver detectedResolver;
         try {
-            detectedResolver = BedrockPlayerResolver.detect(getLogger());
+            detectedResolver = BedrockPlayerResolver.detect();
         } catch (LinkageError | RuntimeException error) {
             getLogger().severe(
                     "The installed Floodgate or Geyser API is unavailable or incompatible."
@@ -40,14 +40,15 @@ public final class HurricanePaper extends JavaPlugin {
             disable();
             return;
         }
-        if (detectedResolver.isEmpty()) {
+        if (detectedResolver instanceof BedrockPlayerResolver.NoopProvider) {
             getLogger().severe(
                     "Hurricane requires Floodgate or Geyser-Spigot on this server."
             );
             disable();
             return;
         }
-        BedrockPlayerResolver resolver = detectedResolver.get();
+        PaperCollisionWorld.init();
+        BedrockPlayerResolver resolver = detectedResolver;
 
         plugins.registerEvents(
                 new PaperCollisionListener(resolver, bambooEnabled, pointedDripstoneEnabled),
