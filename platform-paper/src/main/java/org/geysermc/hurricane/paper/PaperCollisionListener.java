@@ -75,16 +75,6 @@ public final class PaperCollisionListener implements Listener {
             return;
         }
 
-        Movement requested = new Movement(
-                event.getTo().getX() - event.getFrom().getX(),
-                event.getTo().getY() - event.getFrom().getY(),
-                event.getTo().getZ() - event.getFrom().getZ()
-        );
-        if (isImplausiblyLarge(requested)) {
-            event.setCancelled(true);
-            return;
-        }
-
         Player player = event.getPlayer();
         Aabb start = boxAt(player, event.getFrom());
         Aabb target = boxAt(player, event.getTo());
@@ -123,11 +113,5 @@ public final class PaperCollisionListener implements Listener {
     private static boolean sameWorld(Location from, Location to) {
         World fromWorld = from.getWorld();
         return fromWorld != null && fromWorld.equals(to.getWorld());
-    }
-
-    private static boolean isImplausiblyLarge(Movement movement) {
-        return Math.abs(movement.x()) > MAX_PACKET_MOVE
-                || Math.abs(movement.y()) > MAX_PACKET_MOVE
-                || Math.abs(movement.z()) > MAX_PACKET_MOVE;
     }
 }
