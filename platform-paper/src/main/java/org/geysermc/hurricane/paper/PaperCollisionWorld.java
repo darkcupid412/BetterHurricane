@@ -1,13 +1,18 @@
 package org.geysermc.hurricane.paper;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Function;
+
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.BlockData;
-import org.bukkit.block.data.type.PointedDripstone;
+import org.bukkit.block.data.type.Bamboo;
 import org.bukkit.entity.EnderCrystal;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -15,15 +20,55 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Vehicle;
 import org.bukkit.util.BoundingBox;
 import org.geysermc.hurricane.core.collision.BedrockBambooCollision;
+import org.geysermc.hurricane.core.collision.BedrockPointedDripstoneCollision;
 import org.geysermc.hurricane.core.math.Aabb;
 import org.geysermc.hurricane.core.math.BlockPosition;
 import org.geysermc.hurricane.core.math.Movement;
 
-// PointedDripstone was renamed to Speleothem in 26.2 (hence the removal warning); Speleothem is
-// absent on the 1.20.5 minimum API, so this alias is the only name valid across every supported version.
-@SuppressWarnings("removal")
 public final class PaperCollisionWorld {
+    private static Class<?> SPELEOTHEM_CLASS;
+    private static Function<BlockData, BedrockPointedDripstoneCollision.Thickness> THICKNESS;
+    private static Function<BlockData, BlockFace> BLOCK_FACE;
+
     private PaperCollisionWorld() {
+    }
+
+    public static void init() {
+        try {
+            SPELEOTHEM_CLASS = Class.forName("org.bukkit.block.data.type.Speleothem");
+        } catch (ClassNotFoundException e) {
+            try {
+                SPELEOTHEM_CLASS = Class.forName("org.bukkit.block.data.type.PointedDripstone");
+            } catch (ClassNotFoundException ex) {
+                HurricanePaper.getPlugin(HurricanePaper.class).getLogger().severe("Unable to find a suitable Speleothem Class, patches will not work with Speleothem-like blocks.");
+                return;
+            }
+        }
+
+        try {
+            Method getThickness = SPELEOTHEM_CLASS.getMethod("getThickness");
+            THICKNESS = (data) -> {
+                try {
+                    Object thickness = getThickness.invoke(data);
+                    if (thickness instanceof Enum<?> e) {
+                        return BedrockPointedDripstoneCollision.Thickness.valueOf(e.name().replace("TIP_MERGE", "MERGE"));
+                    }
+                    return null;
+                } catch (IllegalAccessException | InvocationTargetException e) {
+                    return null;
+                }
+            };
+            Method getVerticalDirection = SPELEOTHEM_CLASS.getMethod("getVerticalDirection");
+            BLOCK_FACE = (data) -> {
+                try {
+                    return (BlockFace) getVerticalDirection.invoke(data);
+                } catch (IllegalAccessException | InvocationTargetException e) {
+                    return null;
+                }
+            };
+        } catch (NoSuchMethodException e) {
+            HurricanePaper.getPlugin(HurricanePaper.class).getLogger().severe("Unable to find required Speleothem methods, patches will not work with Speleothem-like blocks.");
+        }
     }
 
     public static TargetScan scanTarget(
@@ -99,21 +144,28 @@ public final class PaperCollisionWorld {
         BlockPosition position =
                 new BlockPosition(block.getX(), block.getY(), block.getZ());
         if (bambooEnabled && block.getType() == Material.BAMBOO) {
-            return BedrockBambooCollision.boxAt(position);
+            BlockData blockData = block.getBlockData();
+            if (blockData instanceof Bamboo bamboo) {
+                // 0 Is the value for young bamboo
+                return BedrockBambooCollision.boxAt(position, bamboo.getAge() == 0);
+            }
         }
-        if (!pointedDripstoneEnabled || block.getType() != Material.POINTED_DRIPSTONE) {
+        if (!pointedDripstoneEnabled || THICKNESS == null || BLOCK_FACE == null) {
             return null;
         }
 
         BlockData blockData = block.getBlockData();
-        if (!(blockData instanceof PointedDripstone pointedDripstone)) {
-            return null;
+
+        if (SPELEOTHEM_CLASS.isAssignableFrom(blockData.getClass())) {
+            BedrockPointedDripstoneCollision.Thickness thickness = THICKNESS.apply(blockData);
+            if (thickness == null) return null;
+            BlockFace blockFace = BLOCK_FACE.apply(blockData);
+            if (blockFace == null) return null;
+
+            return PaperSpeleothemCollision.boxAt(position, thickness, blockFace);
         }
-        return PaperPointedDripstoneCollision.boxAt(
-                position,
-                pointedDripstone.getThickness(),
-                pointedDripstone.getVerticalDirection()
-        );
+
+        return null;
     }
 
     static boolean worldShapeOverlaps(

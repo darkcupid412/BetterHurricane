@@ -48,7 +48,8 @@ class BedrockBambooCollisionTest {
     void reproducesMeasuredAsymmetricWorldBox() {
         BoxFixture fixture = MEASURED_WORLD_BOX;
         Aabb actual = BedrockBambooCollision.boxAt(
-                new BlockPosition(fixture.blockX(), fixture.blockY(), fixture.blockZ())
+                new BlockPosition(fixture.blockX(), fixture.blockY(), fixture.blockZ()),
+                false
         );
 
         assertEquals(fixture.minX(), actual.minX(), DOUBLE_TOLERANCE);
@@ -61,10 +62,10 @@ class BedrockBambooCollisionTest {
 
     @Test
     void everyTowerBlockUsesTheSameHorizontalOffset() {
-        Aabb base = BedrockBambooCollision.boxAt(new BlockPosition(410, -64, 408));
+        Aabb base = BedrockBambooCollision.boxAt(new BlockPosition(410, -64, 408), false);
 
         for (int y : new int[]{-63, 0, 161, 319}) {
-            Aabb other = BedrockBambooCollision.boxAt(new BlockPosition(410, y, 408));
+            Aabb other = BedrockBambooCollision.boxAt(new BlockPosition(410, y, 408), false);
             assertEquals(base.minX(), other.minX(), DOUBLE_TOLERANCE);
             assertEquals(base.maxX(), other.maxX(), DOUBLE_TOLERANCE);
             assertEquals(base.minZ(), other.minZ(), DOUBLE_TOLERANCE);

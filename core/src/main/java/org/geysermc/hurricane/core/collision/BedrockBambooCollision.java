@@ -8,6 +8,7 @@ public final class BedrockBambooCollision {
     private static final float OFFSET_MAX = 0.25F;
     private static final int OFFSET_STEPS = 16;
     private static final double STALK_WIDTH = 3.0D / 16.0D;
+    private static final double YOUNG_STALK_WIDTH = 2.0D / 16.0D;
 
     private BedrockBambooCollision() {
     }
@@ -23,18 +24,19 @@ public final class BedrockBambooCollision {
         return new Offset(offset.x(), offset.z());
     }
 
-    public static Aabb boxAt(BlockPosition position) {
+    public static Aabb boxAt(BlockPosition position, boolean young) {
         Offset offset = offsetAt(position.x(), position.z());
         double exactMinX = position.x() + 0.5D + offset.x();
         double exactMinZ = position.z() + 0.5D + offset.z();
+        double width = young ? YOUNG_STALK_WIDTH : STALK_WIDTH;
 
         return new Aabb(
                 exactMinX + BedrockCollisionMath.FACE_INSET,
                 position.y(),
                 exactMinZ + BedrockCollisionMath.FACE_INSET,
-                exactMinX + STALK_WIDTH - BedrockCollisionMath.FACE_INSET,
+                exactMinX + width - BedrockCollisionMath.FACE_INSET,
                 position.y() + 1.0D,
-                exactMinZ + STALK_WIDTH - BedrockCollisionMath.FACE_INSET
+                exactMinZ + width - BedrockCollisionMath.FACE_INSET
         );
     }
 

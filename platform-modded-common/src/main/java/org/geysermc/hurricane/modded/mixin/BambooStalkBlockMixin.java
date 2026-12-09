@@ -36,7 +36,10 @@ public final class BambooStalkBlockMixin {
         BlockPosition corePosition =
                 new BlockPosition(position.getX(), position.getY(), position.getZ());
         callback.setReturnValue(MinecraftBoxes.toLocalShape(
-                BedrockBambooCollision.boxAt(corePosition),
+                BedrockBambooCollision.boxAt(
+                        corePosition,
+                        state.getValue(BambooStalkBlock.AGE) == BambooStalkBlock.AGE_THIN_BAMBOO
+                ),
                 corePosition
         ));
     }
