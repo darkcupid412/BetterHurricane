@@ -8,42 +8,42 @@ import org.junit.jupiter.api.Test;
 class PaperMovementDecisionTest {
     @Test
     void allowsMoveRejectedOnlyByJavaTranslatedCollisionForBedrockPlayer() {
-        assertTrue(PaperMovementDecision.shouldAllowFailedMove(evaluation(
+        assertTrue(evaluation(
                 true, true, true, false, false, false
-        )));
+        ).shouldAllowFailedMove());
     }
 
     @Test
     void refusesOverrideForJavaPlayerOrDifferentFailureReason() {
-        assertFalse(PaperMovementDecision.shouldAllowFailedMove(evaluation(
+        assertFalse(evaluation(
                 false, true, true, false, false, false
-        )));
-        assertFalse(PaperMovementDecision.shouldAllowFailedMove(evaluation(
+        ).shouldAllowFailedMove());
+        assertFalse(evaluation(
                 true, false, true, false, false, false
-        )));
+        ).shouldAllowFailedMove());
     }
 
     @Test
     void refusesOverrideWithoutTranslatedCollisionMismatch() {
-        assertFalse(PaperMovementDecision.shouldAllowFailedMove(evaluation(
+        assertFalse(evaluation(
                 true, true, false, false, false, false
-        )));
-        assertFalse(PaperMovementDecision.shouldAllowFailedMove(evaluation(
+        ).shouldAllowFailedMove());
+        assertFalse(evaluation(
                 true, true, true, true, false, false
-        )));
+        ).shouldAllowFailedMove());
     }
 
     @Test
     void preservesOtherBlockAndEntityCollision() {
-        assertFalse(PaperMovementDecision.shouldAllowFailedMove(evaluation(
+        assertFalse(evaluation(
                 true, true, true, false, true, false
-        )));
-        assertFalse(PaperMovementDecision.shouldAllowFailedMove(evaluation(
+        ).shouldAllowFailedMove());
+        assertFalse(evaluation(
                 true, true, true, false, false, true
-        )));
+        ).shouldAllowFailedMove());
     }
 
-    private static PaperMovementDecision.FailedMoveEvaluation evaluation(
+    private static FailedMoveEvaluation evaluation(
             boolean bedrockPlayer,
             boolean clippedIntoBlock,
             boolean javaTranslatedOverlap,
@@ -51,7 +51,7 @@ class PaperMovementDecisionTest {
             boolean otherBlockCollision,
             boolean entityCollision
     ) {
-        return new PaperMovementDecision.FailedMoveEvaluation(
+        return new FailedMoveEvaluation(
                 bedrockPlayer,
                 clippedIntoBlock,
                 javaTranslatedOverlap,

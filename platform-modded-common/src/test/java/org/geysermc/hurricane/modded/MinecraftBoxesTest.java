@@ -15,7 +15,7 @@ class MinecraftBoxesTest {
     @Test
     void convertsWorldBoxToExactBlockLocalVoxelShape() {
         BlockPosition position = new BlockPosition(410, 161, 408);
-        Aabb worldBox = BedrockBambooCollision.boxAt(position);
+        Aabb worldBox = BedrockBambooCollision.boxAt(position, false);
 
         VoxelShape shape = MinecraftBoxes.toLocalShape(worldBox, position);
 

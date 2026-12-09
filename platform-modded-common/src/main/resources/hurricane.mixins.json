@@ -5,7 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BambooStalkBlockMixin",
-    "PointedDripstoneBlockMixin"
+    "SpeleothemBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

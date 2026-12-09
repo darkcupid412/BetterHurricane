@@ -1,27 +1,27 @@
-package org.geysermc.hurricane.modded;
+package org.geysermc.hurricane.paper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
+import org.bukkit.block.BlockFace;
+import org.geysermc.hurricane.core.collision.BedrockPointedDripstoneCollision;
 import org.geysermc.hurricane.core.math.Aabb;
 import org.geysermc.hurricane.core.math.BlockPosition;
 import org.junit.jupiter.api.Test;
 
-class MinecraftPointedDripstoneCollisionTest {
+class PaperSpeleothemCollisionTest {
     @Test
     void mapsDownwardPointedDripstoneToHangingBedrockShape() {
-        BlockPosition position = new BlockPosition(7, 80, 11);
+        BlockPosition position = new BlockPosition(-8, 80, -8);
 
-        Aabb upward = MinecraftPointedDripstoneCollision.boxAt(
+        Aabb upward = PaperSpeleothemCollision.boxAt(
                 position,
-                SpeleothemThickness.TIP,
-                Direction.UP
+                BedrockPointedDripstoneCollision.Thickness.TIP,
+                BlockFace.UP
         );
-        Aabb downward = MinecraftPointedDripstoneCollision.boxAt(
+        Aabb downward = PaperSpeleothemCollision.boxAt(
                 position,
-                SpeleothemThickness.TIP,
-                Direction.DOWN
+                BedrockPointedDripstoneCollision.Thickness.TIP,
+                BlockFace.DOWN
         );
 
         assertEquals(80.0D, upward.minY());

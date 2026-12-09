@@ -1,7 +1,7 @@
 [versions]
 indra = "4.0.0"
 junit = "6.1.2"
-paper = "26.2.build.62-beta"
+paper-api = "26.3.build.+"
 geyser = "2.11.0-SNAPSHOT"
 floodgate = "2.2.5-SNAPSHOT"
 paper-minimum = "1.20.5-R0.1-20240429.035133-20"
@@ -9,21 +9,22 @@ geyser-minimum = "2.1.0-SNAPSHOT"
 shadow = "9.6.0"
 architectury-plugin = "3.5.169"
 architectury-loom = "1.17.491"
-minecraft = "26.2"
+minecraft = "26.3"
 fabric-loader = "0.19.3"
-fabric-api = "0.155.2+26.2"
-neoforge = "26.2.0.25-beta"
+fabric-api = "0.169.0+26.3"
+neoforge = "26.3.0.119"
 mixin = "0.8.7"
 adventure = "4.17.0"
 guava = "32.1.2-jre"
 minotaur = "2.+"
+mockito = "3.4.6"
 
 [libraries]
 indra = { module = "net.kyori:indra-common", version.ref = "indra" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
-paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper-api" }
 geyser-api = { module = "org.geysermc.geyser:api", version.ref = "geyser" }
 floodgate-api = { module = "org.geysermc.floodgate:api", version.ref = "floodgate" }
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
@@ -35,6 +36,7 @@ adventure-api = { module = "net.kyori:adventure-api", version.ref = "adventure" 
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 shadow-plugin = { module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin", version.ref = "shadow" }
 minotaur = { module = "com.modrinth.minotaur:Minotaur", version.ref = "minotaur" }
+mockito = { module = "org.mockito:mockito-inline", version.ref = "mockito" }
 architectury-plugin-library = { module = "architectury-plugin:architectury-plugin.gradle.plugin", version.ref = "architectury-plugin" }
 architectury-loom-plugin = { module = "dev.architectury.loom-no-remap:dev.architectury.loom-no-remap.gradle.plugin", version.ref = "architectury-loom" }
 loom-companion-plugin = { module = "dev.architectury.loom-companion:dev.architectury.loom-companion.gradle.plugin", version.ref = "architectury-loom" }

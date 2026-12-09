@@ -7,8 +7,8 @@ import org.geysermc.hurricane.core.collision.BedrockPointedDripstoneCollision;
 import org.geysermc.hurricane.core.math.Aabb;
 import org.geysermc.hurricane.core.math.BlockPosition;
 
-public final class MinecraftPointedDripstoneCollision {
-    private MinecraftPointedDripstoneCollision() {
+public final class MinecraftSpeleothemCollision {
+    private MinecraftSpeleothemCollision() {
     }
 
     public static Aabb boxAt(

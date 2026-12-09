@@ -11,6 +11,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.geysermc.hurricane.core.BedrockPlayerResolver;
 import org.geysermc.hurricane.core.collision.MovementResolver;
 import org.geysermc.hurricane.core.collision.ResolvedMovement;
 import org.geysermc.hurricane.core.math.Aabb;
@@ -50,8 +51,8 @@ public final class PaperCollisionListener implements Listener {
                 bambooEnabled,
                 pointedDripstoneEnabled
         );
-        PaperMovementDecision.FailedMoveEvaluation evaluation =
-                new PaperMovementDecision.FailedMoveEvaluation(
+        FailedMoveEvaluation evaluation =
+                new FailedMoveEvaluation(
                         true,
                         true,
                         scan.javaTranslatedOverlap(),
@@ -59,7 +60,7 @@ public final class PaperCollisionListener implements Listener {
                         scan.otherBlockCollision(),
                         scan.entityCollision()
                 );
-        if (PaperMovementDecision.shouldAllowFailedMove(evaluation)) {
+        if (evaluation.shouldAllowFailedMove()) {
             event.setAllowed(true);
             event.setLogWarning(false);
         }

@@ -92,8 +92,8 @@ class MovementResolverTest {
 
     @Test
     void stackedTowerBoxesActAsOneContinuousObstacle() {
-        Aabb lower = BedrockBambooCollision.boxAt(new BlockPosition(410, 161, 408));
-        Aabb upper = BedrockBambooCollision.boxAt(new BlockPosition(410, 162, 408));
+        Aabb lower = BedrockBambooCollision.boxAt(new BlockPosition(410, 161, 408), false);
+        Aabb upper = BedrockBambooCollision.boxAt(new BlockPosition(410, 162, 408), false);
         Aabb start = playerBox(lower.minX() - 0.31, 161.0, lower.minZ() + 0.05);
         Movement requested = new Movement(0.1, 0.0, 0.0);
 
@@ -111,8 +111,8 @@ class MovementResolverTest {
     void permitsLoggedCornerMovementWhenFirstAxisClearsBamboo() {
         Aabb start = playerBox(410.42917D, 161.0D, 408.28336D);
         Aabb end = playerBox(410.34440D, 161.0D, 408.33252D);
-        Aabb lower = BedrockBambooCollision.boxAt(new BlockPosition(410, 161, 408));
-        Aabb upper = BedrockBambooCollision.boxAt(new BlockPosition(410, 162, 408));
+        Aabb lower = BedrockBambooCollision.boxAt(new BlockPosition(410, 161, 408), false);
+        Aabb upper = BedrockBambooCollision.boxAt(new BlockPosition(410, 162, 408), false);
 
         ResolvedMovement resolved = MovementResolver.resolve(
                 start,
@@ -129,8 +129,8 @@ class MovementResolverTest {
     void preservesTangentialMovementWhenInwardAxisIsClipped() {
         Aabb start = playerBox(410.42917D, 161.0D, 408.28336D);
         Aabb end = playerBox(410.40917D, 161.0D, 408.33252D);
-        Aabb lower = BedrockBambooCollision.boxAt(new BlockPosition(410, 161, 408));
-        Aabb upper = BedrockBambooCollision.boxAt(new BlockPosition(410, 162, 408));
+        Aabb lower = BedrockBambooCollision.boxAt(new BlockPosition(410, 161, 408), false);
+        Aabb upper = BedrockBambooCollision.boxAt(new BlockPosition(410, 162, 408), false);
 
         ResolvedMovement resolved = MovementResolver.resolve(
                 start,
